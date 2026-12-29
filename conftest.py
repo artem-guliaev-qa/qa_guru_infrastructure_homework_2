@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -5,12 +6,14 @@ from selenium.webdriver.chrome.options import Options
 
 @pytest.fixture
 def browser():
-    options = Options()
-    driver = webdriver.Remote(
+    with allure.step("Create chrome driver"):
+        options = Options()
+        driver = webdriver.Remote(
         command_executor="https://user1:1234@selenoid.qa.guru/wd/hub",
         options=options,
     )
-    driver.get("https://qa-guru.github.io/one-page-form/text-box.html")
-    # driver.maximize_window()
+    with allure.step("Open text box page"):
+        driver.get("https://qa-guru.github.io/one-page-form/text-box.html")
     yield driver
-    driver.quit()
+    with allure.step("Close chrome driver"):
+        driver.quit()
